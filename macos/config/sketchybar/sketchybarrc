@@ -1,20 +1,27 @@
-#!/opt/homebrew/opt/lua@5.4/bin/lua
---
--- Pinned to lua@5.4 rather than `/usr/bin/env lua`, which follows whatever
--- Homebrew's unversioned `lua` formula happens to be. That formula moved from
--- 5.4 to 5.5, and the jump breaks the bar in two ways at once:
---
---   * lua-cjson and luaposix (required by aerospace.lua) live in the versioned
---     tree /opt/homebrew/lib/lua/5.4, which a 5.5 interpreter never searches --
---     hence "module 'cjson' not found" out of nowhere, with nothing uninstalled.
---   * SbarLua's sketchybar.so is compiled against the 5.4 C API, and loading it
---     into 5.5 kills the process outright instead of raising a lua error.
---
--- Upgrading the whole stack means rebuilding SbarLua from source and finding a
--- luaposix that builds on 5.5, so pin instead. lua@5.4 is keg-only, so this path
--- is stable and does not fight the unversioned formula. install.sh installs it
--- and targets luarocks at it explicitly.
+#!/bin/sh
+#
+# Thin launcher for the Lua config in main.lua.
+#
+# Why a shell wrapper instead of a lua shebang:
+#   * stdout/stderr of the config process used to go nowhere, so when the Lua
+#     side died (bar still drawn, clock frozen) there was no trace at all. Now
+#     every Lua error lands in ~/Library/Logs/sketchybar-lua.log.
+#   * the Lua code resolves its modules relative to this directory, so we cd
+#     here explicitly instead of trusting sketchybar's working directory.
+#
+# Pinned to lua@5.4 rather than `/usr/bin/env lua`, which follows whatever
+# Homebrew's unversioned `lua` formula happens to be. SbarLua's sketchybar.so
+# is compiled against the 5.4 C API, and loading it into 5.5 kills the process
+# outright instead of raising a lua error. lua@5.4 is keg-only, so this path is
+# stable and does not fight the unversioned formula. install.sh installs it.
 
--- Load the sketchybar-package and prepare the helper binaries
-require("helpers")
-require("init")
+cd "$(dirname "$0")" || exit 1
+
+LOG="$HOME/Library/Logs/sketchybar-lua.log"
+# Keep the log bounded: start fresh once it passes ~1 MB.
+if [ -f "$LOG" ] && [ "$(stat -f %z "$LOG")" -gt 1048576 ]; then
+  mv -f "$LOG" "$LOG.1"
+fi
+printf '\n=== %s: starting sketchybar lua config ===\n' "$(date '+%F %T')" >>"$LOG"
+
+exec /opt/homebrew/opt/lua@5.4/bin/lua main.lua >>"$LOG" 2>&1

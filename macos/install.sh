@@ -37,12 +37,16 @@ brew install --cask font-hack-nerd-font
 echo "Installing kitty"
 brew install kitty
 
-echo "Installing lua 5.4 and luarocks"
-# lua@5.4 explicitly, not the unversioned `lua` formula. sketchybarrc pins its
-# shebang to lua@5.4 because SbarLua's sketchybar.so is built against the 5.4 C
-# API; see the comment at the top of sketchybarrc. luarocks pulls the
-# unversioned lua in as a dependency -- harmless, nothing points at it.
-brew install lua@5.4 luarocks
+echo "Installing lua 5.4"
+# lua@5.4 explicitly, not the unversioned `lua` formula. sketchybarrc runs the
+# config with lua@5.4 because SbarLua's sketchybar.so is built against the 5.4 C
+# API; see the comment in sketchybarrc.
+brew install lua@5.4
+
+echo "Installing Karabiner-Elements and Spotify"
+# Karabiner routes the keyboard media keys to Spotify only (see
+# config/karabiner and config/sketchybar/helpers/spotify.sh).
+brew install --cask karabiner-elements spotify
 
 echo "Installing node and pnpm"
 brew install node
@@ -60,16 +64,8 @@ cd sketchybar-app-font
 pnpm install
 pnpm run build:install
 
-# Needed for sketchybar X aerospace
-echo "Installing lua-cjson and luaposix needed by luarocks for sketchybar X aerospace"
-
-# --lua-version/--lua-dir are mandatory: luarocks otherwise builds for whichever
-# lua the unversioned formula currently is and drops the .so into
-# /opt/homebrew/lib/lua/<that version>/, which sketchybarrc's 5.4 interpreter
-# never searches. That is exactly the "module 'cjson' not found" failure that
-# appears out of nowhere after a routine `brew upgrade`.
-luarocks --lua-version=5.4 --lua-dir=/opt/homebrew/opt/lua@5.4 install lua-cjson
-luarocks --lua-version=5.4 --lua-dir=/opt/homebrew/opt/lua@5.4 install luaposix
+# No luarocks modules needed anymore: the spaces item talks to AeroSpace
+# through its CLI (async sbar.exec) instead of a lua-cjson/luaposix socket client.
 
 # create and backup all config
 echo "backing up config"
@@ -82,6 +78,7 @@ mv ~/.config/kitty/kitty.conf ~/.config/backup/kitty/
 mv ~/.config/borders/bordersrc ~/.config/backup/borders/
 mv ~/.config/aerospace/aerospace.toml ~/.config/backup/aerospace/
 mv ~/.config/sketchybar ~/.config/backup/sketchybar
+mv ~/.config/karabiner ~/.config/backup/karabiner
 mv ~/.zshrc ~/.config/backup/zsh/
 
 # create dirs
@@ -99,6 +96,8 @@ ln -s ~/dotfiles/macos/config/aerospace/aerospace.toml ~/.config/aerospace/aeros
 ln -s ~/dotfiles/macos/config/kitty/kitty.conf ~/.config/kitty/kitty.conf
 ln -s ~/dotfiles/macos/config/borders/bordersrc ~/.config/borders/bordersrc
 ln -s ~/dotfiles/macos/config/sketchybar/ ~/.config/sketchybar
+# Karabiner only watches its config through a symlinked *directory*, not file.
+ln -s ~/dotfiles/macos/config/karabiner ~/.config/karabiner
 ln -s ~/dotfiles/common/config/starship/starship.toml ~/.config/starship.toml
 
 # zsh completions
@@ -112,6 +111,12 @@ chmod g-w /opt/homebrew/share
 # launch all
 echo "Starting borders via service"
 brew services start borders
+
+# Restarts the bar's Lua side if it freezes (see helpers/watchdog.sh). Copied,
+# not symlinked: launchd does not reliably load symlinked agents.
+echo "Installing the sketchybar freeze watchdog"
+cp ~/dotfiles/macos/config/launchd/com.alexandrethauvin.sketchybar-watchdog.plist ~/Library/LaunchAgents/
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.alexandrethauvin.sketchybar-watchdog.plist
 
 # make zsh the default shell (already in /etc/shells, ships with macOS)
 echo "setting zsh as default shell"

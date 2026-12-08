@@ -13,7 +13,14 @@ The best window manager for macOS by far
 A custom status bar
 
 [SbarLua](https://github.com/FelixKratz/SbarLua)
-Lua API for SketchyBar
+Lua API for SketchyBar. The media item is Spotify-only (driven by Spotify's own
+notifications, since macOS 15.4 blocks the generic now-playing API), and a
+launchd watchdog reloads the bar if its clock ever freezes; evidence lands in
+`~/Library/Logs/sketchybar-watchdog/`.
+
+[Karabiner-Elements](https://karabiner-elements.pqrs.org/)
+Caps Lock as Hyper/Escape, and the keyboard media keys drive Spotify only
+(play/pause launches it if closed) instead of whatever is playing in a browser
 
 [JankyBorders](https://github.com/FelixKratz/JankyBorders)
 Make borders of focused window

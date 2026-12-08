@@ -1,16 +1,23 @@
 local icons = require("icons")
 local colors = require("colors")
 
-local whitelist = { ["Spotify"] = true,
-                    ["Music"] = true    };
+-- Spotify-only now-playing item.
+--
+-- SketchyBar's built-in media_change event has been dead since macOS 15.4
+-- (Apple now only answers MediaRemote now-playing queries for com.apple.*
+-- processes; FelixKratz/SketchyBar#708). Instead we listen to Spotify's own
+-- distributed notification, which carries the track name, artist, state and
+-- URI, and fetch the cover through helpers/spotify.sh.
 
-local media_cover = sbar.add("item", {
+local SPOTIFY = (os.getenv("CONFIG_DIR") or (os.getenv("HOME") .. "/.config/sketchybar"))
+  .. "/helpers/spotify.sh"
+
+sbar.add("event", "spotify_change", "com.spotify.client.PlaybackStateChanged")
+
+local media_cover = sbar.add("item", "media.cover", {
   position = "right",
   background = {
-    image = {
-      string = "media.artwork",
-      scale = 0.85,
-    },
+    image = { string = "", scale = 0.45, corner_radius = 4 },
     color = colors.transparent,
   },
   label = { drawing = false },
@@ -23,7 +30,7 @@ local media_cover = sbar.add("item", {
   }
 })
 
-local media_artist = sbar.add("item", {
+local media_artist = sbar.add("item", "media.artist", {
   position = "right",
   drawing = false,
   padding_left = 3,
@@ -39,7 +46,7 @@ local media_artist = sbar.add("item", {
   },
 })
 
-local media_title = sbar.add("item", {
+local media_title = sbar.add("item", "media.title", {
   position = "right",
   drawing = false,
   padding_left = 3,
@@ -53,24 +60,18 @@ local media_title = sbar.add("item", {
   },
 })
 
-sbar.add("item", {
-  position = "popup." .. media_cover.name,
-  icon = { string = icons.media.back },
-  label = { drawing = false },
-  click_script = "nowplaying-cli previous",
-})
-sbar.add("item", {
-  position = "popup." .. media_cover.name,
-  icon = { string = icons.media.play_pause },
-  label = { drawing = false },
-  click_script = "nowplaying-cli togglePlayPause",
-})
-sbar.add("item", {
-  position = "popup." .. media_cover.name,
-  icon = { string = icons.media.forward },
-  label = { drawing = false },
-  click_script = "nowplaying-cli next",
-})
+for _, button in ipairs({
+  { icon = icons.media.back,       action = "previous" },
+  { icon = icons.media.play_pause, action = "playpause" },
+  { icon = icons.media.forward,    action = "next" },
+}) do
+  sbar.add("item", {
+    position = "popup." .. media_cover.name,
+    icon = { string = button.icon },
+    label = { drawing = false },
+    click_script = "'" .. SPOTIFY .. "' " .. button.action,
+  })
+end
 
 local interrupt = 0
 local function animate_detail(detail)
@@ -83,21 +84,41 @@ local function animate_detail(detail)
   end)
 end
 
-media_cover:subscribe("media_change", function(env)
-  if whitelist[env.INFO.app] then
-    local drawing = (env.INFO.state == "playing")
-    media_artist:set({ drawing = drawing, label = env.INFO.artist, })
-    media_title:set({ drawing = drawing, label = env.INFO.title, })
-    media_cover:set({ drawing = drawing })
+local current_track
+local function show(state, title, artist, track_id)
+  local playing = (state or ""):lower() == "playing"
+  media_artist:set({ drawing = playing, label = artist or "" })
+  media_title:set({ drawing = playing, label = title or "" })
+  media_cover:set({ drawing = playing })
 
-    if drawing then
-      animate_detail(true)
-      interrupt = interrupt + 1
-      sbar.delay(5, animate_detail)
-    else
-      media_cover:set({ popup = { drawing = false } })
-    end
+  if not playing then
+    media_cover:set({ popup = { drawing = false } })
+    return
   end
+
+  if track_id and track_id ~= current_track then
+    current_track = track_id
+    sbar.exec("'" .. SPOTIFY .. "' artwork '" .. track_id .. "'", function(path, code)
+      if code == 0 and type(path) == "string" and path ~= "" then
+        media_cover:set({ background = { image = { string = path } } })
+      end
+    end)
+  end
+
+  animate_detail(true)
+  interrupt = interrupt + 1
+  sbar.delay(5, animate_detail)
+end
+
+media_cover:subscribe("spotify_change", function(env)
+  local info = env.INFO
+  if type(info) ~= "table" then return end
+  show(info["Player State"], info["Name"], info["Artist"], info["Track ID"])
+end)
+
+-- On (re)load nothing has fired yet, so ask Spotify once for its current state.
+sbar.exec("'" .. SPOTIFY .. "' state", function(info)
+  if type(info) == "table" then show(info.state, info.name, info.artist, info.id) end
 end)
 
 media_cover:subscribe("mouse.entered", function(env)

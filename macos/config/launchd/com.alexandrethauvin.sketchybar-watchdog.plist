@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Installed by macos/install.sh (copied, not symlinked: launchd ignores symlinked agents on some macOS versions). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.alexandrethauvin.sketchybar-watchdog</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>exec "$HOME/.config/sketchybar/helpers/watchdog.sh"</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>60</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardErrorPath</key>
+  <string>/tmp/sketchybar-watchdog.err</string>
+</dict>
+</plist>

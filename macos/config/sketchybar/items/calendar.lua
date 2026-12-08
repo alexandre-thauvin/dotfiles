@@ -4,7 +4,8 @@ local colors = require("colors")
 -- Padding item required because of bracket
 sbar.add("item", { position = "right", width = settings.group_paddings })
 
-local cal = sbar.add("item", {
+-- Named so helpers/watchdog.sh can query it: a stale clock means a dead Lua side.
+local cal = sbar.add("item", "calendar", {
   icon = {
     color = colors.orange,
     padding_left = 8,
