@@ -189,7 +189,15 @@ if.app-id = 'com.brave.Browser'
 run = "move-node-to-workspace 2"
 
 [[on-window-detected]]
+if.app-id = 'com.vivaldi.Vivaldi'
+run = "move-node-to-workspace 2"
+
+[[on-window-detected]]
 if.app-id = 'com.microsoft.VSCode'
+run = "move-node-to-workspace 2"
+
+[[on-window-detected]]
+if.app-id = 'com.stablyai.orca'
 run = "move-node-to-workspace 2"
 
 [[on-window-detected]]

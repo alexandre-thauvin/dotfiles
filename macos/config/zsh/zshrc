@@ -138,6 +138,12 @@ source "$ZSH_CONFIG/completion.zsh"
 source "$ZSH_CONFIG/plugins.zsh"
 source "$ZSH_CONFIG/keybindings.zsh"
 source "$ZSH_CONFIG/prompt.zsh"
+export NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
+export PATH="$HOME/.local/bin:$PATH"
 
 # Hermes Agent command
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+# Added by sonarqube-cli installer
+export PATH="$HOME/.local/share/sonarqube-cli/bin:$PATH"
+export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
