@@ -49,7 +49,7 @@ local service = wm.keymap.mode("service", { oneShot = true })
 bind(shiftMod .. "Semicolon", service, "Service mode")
 wm.keymap.set("R", wm.cmd.balanceSizes(), { mode = "service", label = "Balance sizes" })
 wm.keymap.set("F", wm.cmd.toggleFocusedWindowFloating(), { mode = "service", label = "Float / tile" })
-wm.keymap.set("Backspace", function(ctx: ConfigContext)
+wm.keymap.set("Delete", function(ctx: ConfigContext)
     local focused = ctx.focusTarget
     local windows = ctx.workspaceWindows
     if not focused or not windows then

@@ -128,9 +128,11 @@ at startup and never a value in the repo.
 the types live in `/Applications/OmniWM.app/Contents/Resources/OmniWM_OmniWM.bundle/Contents/Resources/omniwm-config.d.luau`
 (check field names there — the app rejects unknown keys). `hotkeys = {}` deliberately clears every
 default shortcut (Option+digits/arrows break typing on a Swiss layout); all bindings are in
-`init.luau`. Workspace and app-rule `id`s are stable UUIDs: never regenerate them. The workspace
-bar overlaps the *visible* macOS menu bar, so `wm-switch.sh omniwm` turns menu-bar auto-hide off
-(and `aerospace` turns it back on for SketchyBar). IPC (`ipcEnabled`) is on for `omniwmctl`.
+`init.luau`. Workspace and app-rule `id`s are stable UUIDs: never regenerate them. The bar is
+OmniShell (default widgets copied to `~/.config/omniwm/shell/default/`, not in dotfiles); it
+replaces the macOS menu bar, which stays auto-hidden under both stacks. Chord key names: use
+`Delete` (not `Backspace`) — an invalid chord makes OmniWM drop the whole init.luau, so check
+`log show --last 2m --predicate 'process == "OmniWM"' | grep OmniWM:config` after edits. IPC (`ipcEnabled`) is on for `omniwmctl`.
 
 ## SketchyBar (rollback stack only, not running)
 

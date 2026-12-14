@@ -45,9 +45,9 @@ stop_aerospace_stack() {
 start_omniwm() {
   [ -d /Applications/OmniWM.app ] || brew install --cask omniwm
   [ -L "$HOME/.config/omniwm" ] || ln -sfn "$DOT/omniwm" "$HOME/.config/omniwm"
-  # OmniWM's workspace bar overlaps a *visible* menu bar (clock, battery... are
-  # the native status items now that SketchyBar is gone).
-  menubar_autohide false
+  # OmniShell (OmniWM's built-in bar: apple/app menus, workspaces, media,
+  # battery, wifi, clock...) replaces the macOS menu bar, which stays hidden.
+  menubar_autohide true
   login_item add OmniWM
   open -a OmniWM
 }

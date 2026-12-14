@@ -64,8 +64,8 @@ local settings: OmniWMSettings = {
 
     -- Built-in workspace bar (the one from BarutSRB's demo video): a pill of
     -- workspaces with their app icons, drawn over the macOS menu bar just right
-    -- of the notch. The menu bar itself stays visible for clock/battery/etc.
-    -- (wm-switch.sh turns macOS menu-bar auto-hide off). Replaces SketchyBar.
+    -- of the notch. OmniShell's full bar (clock, battery, media...) replaces
+    -- the macOS menu bar, which stays auto-hidden. Replaces SketchyBar.
     workspaceBar = {
         enabled = true,
         position = "overlappingMenuBar",
