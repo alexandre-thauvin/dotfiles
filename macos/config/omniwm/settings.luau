@@ -78,8 +78,33 @@ local settings: OmniWMSettings = {
     -- Replaces JankyBorders (was width 7, green 0x2dff03).
     borders = {
         enabled = true,
-        width = 7,
+        width = 4,
         color = rgb(0x2dff03),
+        aboveWindows = false,
+        gradient = {
+            direction = "topLeftToBottomRight",
+            enabled = true,
+            ["end"] = {
+                alpha = 1,
+                blue = 0,
+                green = 0,
+                red = 1,
+            },
+            start = {
+                alpha = 1,
+                blue = 0,
+                green = 0.9807681441307068,
+                red = 0,
+            },
+        },
+        inactiveWindowDimming = {
+            enabled = false,
+        },
+        glow = {
+            enabled = false,
+            opacity = 0.6,
+            radius = 8,
+        },
     },
 
     -- on-window-detected rules from aerospace.toml.
@@ -101,6 +126,13 @@ local settings: OmniWMSettings = {
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0013", bundleId = "com.spotify.client", assignToWorkspace = "4" },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0014", bundleId = "com.axosoft.gitkraken", assignToWorkspace = "5" },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0015", bundleId = "com.todoist.mac.Todoist", assignToWorkspace = "6" },
+    },
+    island = {
+        enabled = false,
+    },
+    statusBar = {
+        showLayout = false,
+        showWorkspaceName = false,
     },
 }
 

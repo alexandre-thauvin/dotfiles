@@ -8,11 +8,16 @@ return {
             workspaceBar = {
                 -- Floating island (as in the OmniWM demo): one compact dark
                 -- capsule, centered, detached below the notch/menu-bar zone.
+                -- Rounded corners come from the native material, so keep
+                -- solidBlackBackground off (it draws a square slab) and get
+                -- the dark tone from barFill instead.
                 position = "belowMenuBar",
                 notchMode = "off",
                 fullWidth = false,
                 transparentBackground = false,
-                solidBlackBackground = true,
+                solidBlackBackground = false,
+                backgroundOpacity = 0.9,
+                barFill = "background",
                 showItemBackgrounds = false,
                 reserveLayoutSpace = false,
                 height = 30,
@@ -20,6 +25,26 @@ return {
             },
             widgets = {
                 workspaces = { indicator = "pills" },
+            },
+            center = {
+                "active-window",
+            },
+            leading = {
+                "app-menu",
+                "apple-menu",
+                "omniwm",
+                "workspaces",
+                "scratchpads",
+            },
+            trailing = {
+                "media",
+                "notifications",
+                "volume",
+                "wifi",
+                "battery-details",
+                "control-center",
+                "system-stats",
+                "clock",
             },
         },
     },
