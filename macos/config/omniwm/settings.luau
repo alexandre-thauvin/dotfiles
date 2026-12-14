@@ -52,9 +52,9 @@ local settings: OmniWMSettings = {
 
     gaps = {
         size = 10,
-        -- The built-in bar reserves its own space at the top, so no 60pt
-        -- top gap like the SketchyBar era.
-        outer = { top = 10, left = 10, bottom = 10, right = 10 },
+        -- Bar floats at y=38..68 (below the notch, reserveLayoutSpace=false
+        -- in shell/shell.luau), so top = bar bottom + 12pt gap.
+        outer = { top = 80, left = 10, bottom = 10, right = 10 },
     },
 
     focus = {

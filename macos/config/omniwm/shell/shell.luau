@@ -6,13 +6,17 @@ return {
     profiles = {
         default = {
             workspaceBar = {
-                -- Floating look (as in the OmniWM demo): no bar strip, each
-                -- widget draws its own rounded capsule over the wallpaper,
-                -- slightly detached from the top edge.
-                transparentBackground = true,
-                showItemBackgrounds = true,
+                -- Floating island (as in the OmniWM demo): one compact dark
+                -- capsule, centered, detached below the notch/menu-bar zone.
+                position = "belowMenuBar",
+                notchMode = "off",
+                fullWidth = false,
+                transparentBackground = false,
+                solidBlackBackground = true,
+                showItemBackgrounds = false,
+                reserveLayoutSpace = false,
                 height = 30,
-                yOffset = -8, -- positive moves UP; -8 = gap under the screen top
+                yOffset = -6, -- positive moves UP
             },
             widgets = {
                 workspaces = { indicator = "pills" },
