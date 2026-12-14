@@ -2,3 +2,6 @@
 .install-*
 omniwm-config.d.luau
 omniwm.d.luau
+shell/default/
+shell/omniwm.d.luau
+shell/.backups/
