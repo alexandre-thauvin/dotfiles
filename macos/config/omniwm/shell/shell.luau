@@ -12,7 +12,7 @@ return {
                 transparentBackground = true,
                 showItemBackgrounds = true,
                 height = 30,
-                yOffset = 4,
+                yOffset = -8, -- positive moves UP; -8 = gap under the screen top
             },
             widgets = {
                 workspaces = { indicator = "pills" },
