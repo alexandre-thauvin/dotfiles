@@ -88,6 +88,8 @@ local settings: OmniWMSettings = {
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0002", bundleId = "com.brave.Browser", assignToWorkspace = "2" },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0003", bundleId = "com.microsoft.VSCode", assignToWorkspace = "2" },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0004", bundleId = "net.kovidgoyal.kitty", assignToWorkspace = "2" },
+        { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0016", bundleId = "com.vivaldi.Vivaldi", assignToWorkspace = "2" },
+        { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0017", bundleId = "com.stablyai.orca", assignToWorkspace = "2" },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0005", bundleId = "com.microsoft.teams2", assignToWorkspace = "3" },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0006", bundleId = "com.apple.Notes", assignToWorkspace = "3" },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0007", bundleId = "ru.keepcoder.Telegram", assignToWorkspace = "3" },
