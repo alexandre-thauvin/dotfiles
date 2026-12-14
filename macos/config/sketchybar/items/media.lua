@@ -7,10 +7,10 @@ local colors = require("colors")
 -- (Apple now only answers MediaRemote now-playing queries for com.apple.*
 -- processes; FelixKratz/SketchyBar#708). Instead we listen to Spotify's own
 -- distributed notification, which carries the track name, artist, state and
--- URI, and fetch the cover through helpers/spotify.sh.
+-- URI, and fetch the cover through karabiner/spotify.sh (shared with the
+-- Karabiner media-key rule, which outlives this bar).
 
-local SPOTIFY = (os.getenv("CONFIG_DIR") or (os.getenv("HOME") .. "/.config/sketchybar"))
-  .. "/helpers/spotify.sh"
+local SPOTIFY = os.getenv("HOME") .. "/.config/karabiner/spotify.sh"
 
 sbar.add("event", "spotify_change", "com.spotify.client.PlaybackStateChanged")
 

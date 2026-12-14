@@ -15,7 +15,7 @@ The repo is expected to live at `~/dotfiles`. `macos/install.sh` hardcodes that 
 
 ```
 common/config/<app>/     shared between macOS and Arch (zsh modules, starship)
-macos/config/<app>/      macOS-only (zsh entry point, aerospace, sketchybar, kitty, borders)
+macos/config/<app>/      macOS-only (zsh entry point, omniwm, kitty, karabiner; aerospace/sketchybar/borders kept for rollback)
 archlinux/config/<app>/  Arch-only (i3, i3blocks, keyd, kitty, ulauncher, zsh)
 scripts/                 standalone helper scripts; on $PATH via zshrc
 macos/install.sh         the only installer (there is none for Arch)
@@ -31,21 +31,18 @@ Only these paths are symlinked, so edits to them take effect without reinstallin
 | Repo file | Target |
 | --- | --- |
 | `macos/config/zsh/zshrc` | `~/.zshrc` |
-| `macos/config/aerospace/aerospace.toml` | `~/.config/aerospace/aerospace.toml` |
+| `macos/config/omniwm/` (whole dir) | `~/.config/omniwm` |
 | `macos/config/kitty/kitty.conf` | `~/.config/kitty/kitty.conf` |
-| `macos/config/borders/bordersrc` | `~/.config/borders/bordersrc` |
-| `macos/config/sketchybar/` (whole dir) | `~/.config/sketchybar` |
+| `macos/config/karabiner/` (whole dir) | `~/.config/karabiner` |
 | `common/config/starship/starship.toml` | `~/.config/starship.toml` |
 
 `common/config/zsh/*.zsh` is not symlinked — it is sourced directly out of the repo by `zshrc`.
 
 ```sh
 exec zsh                          # reload shell config (aliased to `reload`)
-sketchybar --reload               # reload the bar; also rebuilds nothing, see below
-aerospace reload-config
-brew services restart borders
-scripts/restart_aerospace.sh      # kill + restart aerospace and sketchybar together
-luac -p macos/config/sketchybar/**/*.lua   # syntax-check lua before reloading
+scripts/wm-switch.sh restart      # restart the active WM stack (OmniWM reloads its .luau on save anyway)
+scripts/wm-switch.sh aerospace    # roll back to AeroSpace + SketchyBar + borders 
+scripts/wm-switch.sh omniwm       # and forward again
 ```
 
 kitty reloads its config with `ctrl+cmd+,` or on restart.
@@ -125,7 +122,17 @@ resolves `JIRA_API_TOKEN` lazily on first call so no shell startup pays for a Ke
 an unlock prompt. Add new secrets the same way — a lazy wrapper around `secret`, never an export
 at startup and never a value in the repo.
 
-## SketchyBar (macOS status bar)
+## OmniWM (current window manager)
+
+`settings.luau` holds only overrides of OmniWM's defaults and returns an `OmniWMSettings` table;
+the types live in `/Applications/OmniWM.app/Contents/Resources/OmniWM_OmniWM.bundle/Contents/Resources/omniwm-config.d.luau`
+(check field names there — the app rejects unknown keys). `hotkeys = {}` deliberately clears every
+default shortcut (Option+digits/arrows break typing on a Swiss layout); all bindings are in
+`init.luau`. Workspace and app-rule `id`s are stable UUIDs: never regenerate them. The workspace
+bar overlaps the *visible* macOS menu bar, so `wm-switch.sh omniwm` turns menu-bar auto-hide off
+(and `aerospace` turns it back on for SketchyBar). IPC (`ipcEnabled`) is on for `omniwmctl`.
+
+## SketchyBar (rollback stack only, not running)
 
 Lua config driven by [SbarLua](https://github.com/FelixKratz/SbarLua), whose native module is
 loaded from `~/.local/share/sketchybar_lua/` by `helpers/init.lua`.
@@ -153,7 +160,7 @@ Pieces:
 
 Requires `luarocks install lua-cjson luaposix` — `aerospace.lua` needs both.
 
-## AeroSpace ↔ SketchyBar coupling
+## AeroSpace ↔ SketchyBar coupling (rollback stack)
 
 `aerospace.toml` drives the bar: `after-startup-command` launches `sketchybar`, and
 `exec-on-workspace-change` fires `sketchybar --trigger aerospace_workspace_change`, which

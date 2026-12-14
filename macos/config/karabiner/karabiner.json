@@ -37,7 +37,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "~/.config/sketchybar/helpers/spotify.sh playpause"
+                                        "shell_command": "~/.config/karabiner/spotify.sh playpause"
                                     }
                                 ]
                             },
@@ -48,7 +48,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "~/.config/sketchybar/helpers/spotify.sh playpause"
+                                        "shell_command": "~/.config/karabiner/spotify.sh playpause"
                                     }
                                 ]
                             },
@@ -59,7 +59,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "~/.config/sketchybar/helpers/spotify.sh next"
+                                        "shell_command": "~/.config/karabiner/spotify.sh next"
                                     }
                                 ]
                             },
@@ -70,7 +70,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "~/.config/sketchybar/helpers/spotify.sh next"
+                                        "shell_command": "~/.config/karabiner/spotify.sh next"
                                     }
                                 ]
                             },
@@ -81,7 +81,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "~/.config/sketchybar/helpers/spotify.sh previous"
+                                        "shell_command": "~/.config/karabiner/spotify.sh previous"
                                     }
                                 ]
                             },
@@ -92,7 +92,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "~/.config/sketchybar/helpers/spotify.sh previous"
+                                        "shell_command": "~/.config/karabiner/spotify.sh previous"
                                     }
                                 ]
                             },
@@ -103,7 +103,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "~/.config/sketchybar/helpers/spotify.sh playpause"
+                                        "shell_command": "~/.config/karabiner/spotify.sh playpause"
                                     }
                                 ],
                                 "conditions": [
@@ -124,7 +124,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "~/.config/sketchybar/helpers/spotify.sh next"
+                                        "shell_command": "~/.config/karabiner/spotify.sh next"
                                     }
                                 ],
                                 "conditions": [
@@ -145,7 +145,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "~/.config/sketchybar/helpers/spotify.sh previous"
+                                        "shell_command": "~/.config/karabiner/spotify.sh previous"
                                     }
                                 ],
                                 "conditions": [

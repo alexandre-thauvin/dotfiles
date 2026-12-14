@@ -6,24 +6,21 @@ Here is my config for MacOS and Archlinux. Some are common, some are specific.
 
 https://github.com/user-attachments/assets/ebc9aa01-1a14-4ff1-9889-726ef9c63a0c
 
-[Aerospace](https://github.com/nikitabobko/AeroSpace)
-The best window manager for macOS by far
+[OmniWM](https://omniwm.app)
+Tiling window manager, Dwindle (BSP) layout, with its built-in workspace bar
+(workspaces + app icons, next to the notch) and focus borders. Config is Luau:
+`macos/config/omniwm/settings.luau` (layout, workspaces, app rules, bar, borders)
+and `init.luau` (all shortcuts, ctrl-cmd scheme). Saved edits reload live.
 
-[SketchyBar](https://github.com/FelixKratz/SketchyBar?tab=readme-ov-file)
-A custom status bar
-
-[SbarLua](https://github.com/FelixKratz/SbarLua)
-Lua API for SketchyBar. The media item is Spotify-only (driven by Spotify's own
-notifications, since macOS 15.4 blocks the generic now-playing API), and a
-launchd watchdog reloads the bar if its clock ever freezes; evidence lands in
-`~/Library/Logs/sketchybar-watchdog/`.
+The previous stack — [AeroSpace](https://github.com/nikitabobko/AeroSpace),
+[SketchyBar](https://github.com/FelixKratz/SketchyBar) with
+[SbarLua](https://github.com/FelixKratz/SbarLua), and
+[JankyBorders](https://github.com/FelixKratz/JankyBorders) — is kept for
+rollback: `scripts/wm-switch.sh aerospace` (and `wm-switch.sh omniwm` back).
 
 [Karabiner-Elements](https://karabiner-elements.pqrs.org/)
 Caps Lock as Hyper/Escape, and the keyboard media keys drive Spotify only
 (play/pause launches it if closed) instead of whatever is playing in a browser
-
-[JankyBorders](https://github.com/FelixKratz/JankyBorders)
-Make borders of focused window
 
 [Kitty](https://sw.kovidgoyal.net/kitty/)
 Terminal
@@ -71,6 +68,19 @@ same in zsh, bash, psql, python and over ssh.
 | `up` / `down` | history filtered by what is already typed |
 | `ctrl+r` / `ctrl+t` | fuzzy history / file search |
 | `ctrl+x ctrl+e` | edit the current line in `$EDITOR` |
+
+### Window manager keys
+
+| Key | Does |
+| --- | --- |
+| `ctrl+cmd+arrows` / `+shift` | focus / move window |
+| `ctrl+cmd+1..9` / `+shift` | go to workspace / send window there and follow |
+| `ctrl+cmd+tab` | previous workspace |
+| `ctrl+cmd+/` / `ctrl+cmd+,` | toggle split orientation / swap split |
+| `ctrl+cmd+-` / `ctrl+cmd+=` | shrink / grow window |
+| `ctrl+cmd+shift+f` | fullscreen |
+| `ctrl+cmd+t` / `b` / `m` | kitty / Brave / Spotify |
+| `ctrl+cmd+shift+;` then `r` / `f` / `bksp` / `ctrl+cmd+shift+hjkl` | service mode: balance sizes / float-tile / close all but current / open next window on that side |
 
 ### Secrets
 
