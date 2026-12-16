@@ -19,7 +19,7 @@ return {
                 backgroundOpacity = 0.8,
                 barFill = "background",
                 showItemBackgrounds = false,
-                reserveLayoutSpace = false,
+                reserveLayoutSpace = true,
                 -- Default level (popup) sits above notification banners and hides
                 -- their close button; floating stays above windows, below banners.
                 windowLevel = "floating",

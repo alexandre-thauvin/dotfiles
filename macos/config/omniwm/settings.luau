@@ -44,9 +44,51 @@ local settings: OmniWMSettings = {
         -- IPC socket for omniwmctl (scripts, watchers). Same as the
         -- status-menu "Enable IPC" toggle, but versioned here.
         ipcEnabled = true,
+        restoreReopenedAppWindows = true,
     },
 
-    hotkeys = {},
+    hotkeys = {
+        {
+            binding = "Hyper+Left Arrow",
+            id = "moveWorkspaceToMonitor.left",
+        },
+        {
+            binding = "Hyper+Right Arrow",
+            id = "moveWorkspaceToMonitor.right",
+        },
+        {
+            binding = "Hyper+Up Arrow",
+            id = "moveWorkspaceToMonitor.up",
+        },
+        {
+            binding = "Hyper+Down Arrow",
+            id = "moveWorkspaceToMonitor.down",
+        },
+        {
+            binding = "Unassigned",
+            id = "moveWindowToMonitor.left",
+        },
+        {
+            binding = "Unassigned",
+            id = "moveWindowToMonitor.right",
+        },
+        {
+            binding = "Unassigned",
+            id = "moveWindowToMonitor.up",
+        },
+        {
+            binding = "Unassigned",
+            id = "moveWindowToMonitor.down",
+        },
+        {
+            binding = "Option+P",
+            id = "openCommandPalette",
+        },
+        {
+            binding = "Control+Shift+Command+T",
+            id = "toggleQuakeTerminal",
+        },
+    },
 
     workspaces = workspaces,
 
@@ -54,12 +96,15 @@ local settings: OmniWMSettings = {
         size = 10,
         -- Bar floats at y=38..68 (below the notch, reserveLayoutSpace=false
         -- in shell/shell.luau), so top = bar bottom + 12pt gap.
-        outer = { top = 80, left = 10, bottom = 10, right = 10 },
+        outer = { top = 0, left = 10, bottom = 5, right = 10 },
     },
 
     focus = {
         -- AeroSpace on-focus-changed = move-mouse window-lazy-center
         moveMouseToFocusedWindow = true,
+        followsMouse = false,
+        crossesMonitorAtEdge = true,
+        followsWindowToMonitor = false,
     },
 
     -- Built-in workspace bar (the one from BarutSRB's demo video): a pill of
@@ -78,7 +123,7 @@ local settings: OmniWMSettings = {
     -- Replaces JankyBorders (was width 7, green 0x2dff03).
     borders = {
         enabled = true,
-        width = 4,
+        width = 5.5,
         color = rgb(0x2dff03),
         aboveWindows = false,
         gradient = {
@@ -112,7 +157,7 @@ local settings: OmniWMSettings = {
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0001", bundleId = "com.google.android.studio", assignToWorkspace = "1" },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0002", bundleId = "com.brave.Browser", assignToWorkspace = "2" },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0003", bundleId = "com.microsoft.VSCode", assignToWorkspace = "2" },
-        { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0004", bundleId = "net.kovidgoyal.kitty", assignToWorkspace = "2" },
+        { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0004", bundleId = "net.kovidgoyal.kitty", assignToWorkspace = "2", },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0016", bundleId = "com.vivaldi.Vivaldi", assignToWorkspace = "2" },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0017", bundleId = "com.stablyai.orca", assignToWorkspace = "2" },
         { id = "0B1D7C4E-6A11-4C38-9E0A-0D5A4F7E0005", bundleId = "com.microsoft.teams2", assignToWorkspace = "3" },
@@ -133,6 +178,52 @@ local settings: OmniWMSettings = {
     statusBar = {
         showLayout = false,
         showWorkspaceName = false,
+    },
+    statusMenu = {
+        hiddenControls = {
+        },
+    },
+    commandPalette = {
+        openExpanded = true,
+    },
+    quakeTerminal = {
+        provider = "kitty",
+        kitty = {
+            placement = {
+                heightPercent = 50,
+                position = "center",
+                widthPercent = 70,
+            },
+            autoHide = true,
+        },
+    },
+    dwindle = {
+        singleWindowFit = "fill",
+    },
+    appearance = {
+        tabRailAppIcons = false,
+    },
+    routing = {
+        arrangements = {
+            {
+                id = "70D3A751-3759-4878-AF8D-BBACE478594D",
+                monitors = {
+                    {
+                        gridColumn = 1,
+                        gridRow = 1,
+                        monitorDisplayUUID = "516D4F10-F448-456D-AFA8-E7C8B7F69A96",
+                        monitorName = "DELL P3424WEB",
+                    },
+                    {
+                        gridColumn = 0,
+                        gridRow = 0,
+                        monitorDisplayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230",
+                        monitorName = "Built-in Retina Display",
+                    },
+                },
+            },
+        },
+        mode = "macOS",
     },
 }
 
