@@ -16,15 +16,36 @@ return {
                 fullWidth = false,
                 transparentBackground = false,
                 solidBlackBackground = false,
-                backgroundOpacity = 0.9,
+                backgroundOpacity = 0.8,
                 barFill = "background",
                 showItemBackgrounds = false,
                 reserveLayoutSpace = false,
                 -- Default level (popup) sits above notification banners and hides
                 -- their close button; floating stays above windows, below banners.
                 windowLevel = "floating",
-                height = 30,
-                yOffset = -6, -- positive moves UP
+                height = 40,
+                yOffset = 0, -- positive moves UP
+                inactiveIconOpacity = 0.4,
+                accentColor = {
+                    alpha = 1,
+                    blue = 0.2077363712897823,
+                    green = 1,
+                    red = 0.05868640154975102,
+                },
+                textColor = {
+                    alpha = 1,
+                    blue = 0.12507571307093024,
+                    green = 0.2025065483608344,
+                    red = 1,
+                },
+                hoverPreviewsEnabled = false,
+                notificationBadges = "dot",
+                showLabels = true,
+                showFloatingWindows = true,
+                deduplicateAppIcons = false,
+                autoHide = false,
+                hideInNativeFullscreen = true,
+                systemStatsButton = true,
             },
             widgets = {
                 workspaces = { indicator = "pills" },
