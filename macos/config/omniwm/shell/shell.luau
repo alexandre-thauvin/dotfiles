@@ -34,9 +34,9 @@ return {
                 },
                 textColor = {
                     alpha = 1,
-                    blue = 0.12507571307093024,
-                    green = 0.2025065483608344,
-                    red = 1,
+                    blue = 0.9494197964668274,
+                    green = 0.5303159952163696,
+                    red = 0.33537012338638306,
                 },
                 hoverPreviewsEnabled = false,
                 notificationBadges = "dot",
@@ -46,6 +46,7 @@ return {
                 autoHide = false,
                 hideInNativeFullscreen = true,
                 systemStatsButton = true,
+                notificationBadgeRefreshIntervalSeconds = 2,
             },
             widgets = {
                 workspaces = { indicator = "pills" },
